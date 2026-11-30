@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Absalat Gebeyaw — YAB Arts | Student &amp; Artist Admissions Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ivory: '#FAF9F6',
+            stoneLight: '#F3F1EC',
+            ink: '#18181B',
+            muted: '#57534E',
+            borderLight: '#E4E2DD',
+            accent: '#8C4A32',
+            accentHover: '#703925',
+            darkBg: '#121211',
+            darkCard: '#1B1A18',
+            darkText: '#F4F2ED',
+            darkMuted: '#A8A29E',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth subtle entrance */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Clean print layout if admissions committee saves as PDF */
+    @media print {
+      header, #art-filters, #poetry-search-bar, button, #art-lightbox, #poem-reader-modal {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-ivory text-ink dark:bg-darkBg dark:text-darkText font-sans antialiased selection:bg-accent/15 selection:text-accent transition-colors duration-300">
+
+  <!-- Toast Banner -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- 1. MINIMALIST ADMISSIONS NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-ivory/90 dark:bg-darkBg/90 border-b border-borderLight dark:border-white/10 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+      <!-- Applicant Identity -->
+      <a href="#" class="group flex items-center gap-3 focus:outline-none">
+        <div class="w-9 h-9 rounded-full border border-ink/25 dark:border-white/25 flex items-center justify-center font-serif text-xs font-semibold tracking-widest group-hover:border-accent group-hover:text-accent transition-colors">
+          AG
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight leading-none">Absalat Gebeyaw</span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-muted dark:text-darkMuted mt-1">YAB Arts · Admissions Portfolio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted dark:text-darkMuted">
+        <a href="#visual-works" class="hover:text-accent dark:hover:text-accent transition-colors">Visual Art (10)</a>
+        <a href="#poetry" class="hover:text-accent dark:hover:text-accent transition-colors">Poetry Anthology (9)</a>
+        <a href="#profile" class="hover:text-accent dark:hover:text-accent transition-colors">Applicant Profile</a>
+        <a href="#admissions-contact" class="hover:text-accent dark:hover:text-accent transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions: Theme Toggle & Print / Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="print-portfolio-btn" type="button" title="Print or Save Portfolio as PDF"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-borderLight dark:border-white/15 text-xs font-medium text-muted dark:text-darkMuted hover:border-accent hover:text-accent transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          Save PDF
+        </button>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle Light or Dark Reading Theme"
+          class="flex items-center gap-2 px-3 py-2 rounded-full border border-borderLight dark:border-white/15 bg-stoneLight/70 dark:bg-darkCard text-xs font-medium text-ink dark:text-darkText hover:border-accent transition-colors">
+          <span id="theme-icon" class="text-accent"></span>
+          <span id="theme-label" class="hidden sm:inline">Dark Mode</span>
+        </button>
+
+        <button id="mobile-menu-btn" type="button" aria-label="Open Menu"
+          class="md:hidden p-2.5 rounded-xl border border-borderLight dark:border-white/15 text-ink dark:text-darkText">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-borderLight dark:border-white/10 bg-ivory dark:bg-darkBg px-6 py-4 space-y-2.5">
+      <a href="#visual-works" class="mobile-nav-link block py-1.5 text-sm font-medium hover:text-accent">Visual Art Portfolio (10 Works)</a>
+      <a href="#poetry" class="mobile-nav-link block py-1.5 text-sm font-medium hover:text-accent">Original Poetry Anthology (9 Poems)</a>
+      <a href="#profile" class="mobile-nav-link block py-1.5 text-sm font-medium hover:text-accent">Applicant Profile &amp; Academic Track</a>
+      <a href="#admissions-contact" class="mobile-nav-link block py-1.5 text-sm font-medium hover:text-accent">Admissions Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. CLEAN EDITORIAL ADMISSIONS HERO (PURE TYPOGRAPHY — NO GENERATED ART) -->
+    <section class="pt-14 pb-16 sm:pt-24 sm:pb-24 border-b border-borderLight dark:border-white/10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.22em] text-accent font-semibold mb-6">
+          <span>Student Portfolio</span>
+          <span class="text-muted/40">•</span>
+          <span class="text-muted dark:text-darkMuted font-medium">Grade 11 Applicant · Social Sciences</span>
+          <span class="text-muted/40">•</span>
+          <span class="text-muted dark:text-darkMuted font-medium">Bahir Dar &amp; Addis Ababa, Ethiopia</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-[4.25rem] font-medium tracking-tight leading-[1.08] max-w-4xl">
+          Absalat Gebeyaw
+        </h1>
+        <p class="font-serif italic text-2xl sm:text-3xl text-muted dark:text-darkMuted mt-2">
+          Visual Artist (<span class="text-ink dark:text-darkText not-italic font-normal">YAB Arts</span>) &amp; Poet
+        </p>
+
+        <p class="mt-7 text-base sm:text-lg text-muted dark:text-darkMuted max-w-3xl leading-relaxed">
+          Welcome to my personal admissions portfolio. Growing up in Bahir Dar and navigating frequent school transitions due to family issues shaped how I observe people, adaptation, and resilience. Through visual art under <span class="font-medium text-ink dark:text-darkText">YAB Arts</span> and original poetry, I explore human emotion and inner truth, while preparing for Grade 11 in the Social Sciences with a deep interest in International Relations.
+        </p>
+
+        <!-- Direct Navigation & Portfolio Summary Strip -->
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="#visual-works"
+            class="px-6 py-3 rounded-full bg-ink text-ivory dark:bg-darkText dark:text-darkBg text-sm font-medium tracking-wide hover:bg-accent dark:hover:bg-accent dark:hover:text-ivory transition-colors">
+            View Visual Art (10 Works)
+          </a>
+          <a href="#poetry"
+            class="px-6 py-3 rounded-full border border-ink/25 dark:border-white/25 text-ink dark:text-darkText text-sm font-medium tracking-wide hover:border-accent hover:text-accent transition-colors">
+            Read Poetry Anthology (9 Poems)
+          </a>
+          <a href="#profile"
+            class="px-5 py-3 text-sm font-medium text-muted dark:text-darkMuted hover:text-accent transition-colors">
+            Academic &amp; Creative Statement &rarr;
+          </a>
+        </div>
+
+        <!-- Factual Portfolio Index -->
+        <div class="mt-14 pt-8 border-t border-borderLight dark:border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-6">
+          <div>
+            <span class="block text-[11px] uppercase tracking-[0.2em] text-muted dark:text-darkMuted">Visual Signature</span>
+            <span class="font-serif text-2xl font-semibold mt-1 block">YAB Arts</span>
+          </div>
+          <div>
+            <span class="block text-[11px] uppercase tracking-[0.2em] text-muted dark:text-darkMuted">Original Drawings</span>
+            <span class="font-serif text-2xl font-semibold mt-1 block">10 Charcoal &amp; Pencil Works</span>
+          </div>
+          <div>
+            <span class="block text-[11px] uppercase tracking-[0.2em] text-muted dark:text-darkMuted">Original Poetry</span>
+            <span class="font-serif text-2xl font-semibold mt-1 block">9 Collected Poems</span>
+          </div>
+          <div>
+            <span class="block text-[11px] uppercase tracking-[0.2em] text-muted dark:text-darkMuted">Academic Track</span>
+            <span class="font-serif text-2xl font-semibold mt-1 block">Social Sciences</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION I: SELECTED VISUAL ARTWORKS (10 UNALTERED ORIGINAL DRAWINGS) -->
+    <section id="visual-works" class="py-20 sm:py-28 border-b border-borderLight dark:border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <p class="text-xs uppercase tracking-[0.24em] text-accent font-semibold mb-2">Section I · Visual Portfolio</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-medium tracking-tight">Selected Works — YAB Arts</h2>
+            <p class="text-muted dark:text-darkMuted mt-3 max-w-2xl text-sm sm:text-base leading-relaxed">
+              Every drawing below is presented in its authentic, uncropped proportions without digital retouching or filters. Select any piece to examine it in full-screen detail.
+            </p>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="art-filters" class="flex flex-wrap items-center gap-2.5 mb-10 reveal">
+          <button type="button" data-filter="all"
+            class="art-filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-ink text-ivory dark:bg-darkText dark:text-darkBg transition-colors">
+            All Drawings (10)
+          </button>
+          <button type="button" data-filter="Charcoal Portraits"
+            class="art-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-borderLight dark:border-white/15 text-muted dark:text-darkMuted hover:border-accent hover:text-accent transition-colors">
+            Charcoal Portraits (5)
+          </button>
+          <button type="button" data-filter="Pencil & Surreal Studies"
+            class="art-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium border border-borderLight dark:border-white/15 text-muted dark:text-darkMuted hover:border-accent hover:text-accent transition-colors">
+            Pencil &amp; Surreal Studies (5)
+          </button>
+        </div>
+
+        <!-- Uncropped Responsive Gallery Grid -->
+        <div id="art-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+          <!-- Rendered dynamically from the 10 original image files -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION II: ORIGINAL POETRY ANTHOLOGY (9 VERBATIM POEMS) -->
+    <section id="poetry" class="py-20 sm:py-28 bg-stoneLight/55 dark:bg-darkCard/45 border-b border-borderLight dark:border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <p class="text-xs uppercase tracking-[0.24em] text-accent font-semibold mb-2">Section II · Literary Portfolio</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-medium tracking-tight">Original Poetry Anthology</h2>
+            <p class="text-muted dark:text-darkMuted mt-3 max-w-2xl text-sm sm:text-base leading-relaxed">
+              Nine original poems transcribed verbatim with their original line breaks and stanza structure. Click any poem to open a distraction-free reading view.
+            </p>
+          </div>
+
+          <!-- Quick Poem Search / Filter -->
+          <div id="poetry-search-bar" class="w-full md:w-72">
+            <label for="poem-search-input" class="sr-only">Filter poems by title or verse</label>
+            <input id="poem-search-input" type="text" placeholder="Search titles or verses..."
+              class="w-full px-4 py-2.5 rounded-full bg-ivory dark:bg-darkBg border border-borderLight dark:border-white/15 text-sm focus:outline-none focus:border-accent transition-colors" />
+          </div>
+        </div>
+
+        <!-- Poems Grid (Full Verbatim Text Preserved) -->
+        <div id="poems-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+          <!-- Rendered dynamically with exact line breaks & stanzas -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION III: APPLICANT PROFILE & STATEMENT -->
+    <section id="profile" class="py-20 sm:py-28 border-b border-borderLight dark:border-white/10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Left Column: Artist & Student Statement -->
+          <div class="lg:col-span-7 space-y-5">
+            <p class="text-xs uppercase tracking-[0.24em] text-accent font-semibold">Section III · Statement of Purpose</p>
+            <h2 class="font-serif text-3xl sm:text-5xl font-medium tracking-tight leading-tight">
+              Resilience across transitions, visual &amp; literary voice, and global curiosity.
+            </h2>
+            <p class="text-muted dark:text-darkMuted leading-relaxed text-sm sm:text-base">
+              My name is <strong class="font-medium text-ink dark:text-darkText">Absalat Gebeyaw</strong>. I grew up in <strong class="font-medium text-ink dark:text-darkText">Bahir Dar</strong>, and because of family issues, I had to change schools more often than most students. Moving across new classrooms and environments taught me adaptability, empathy, and quiet observation—qualities that anchor both my creative work and my academic path.
+            </p>
+            <p class="text-muted dark:text-darkMuted leading-relaxed text-sm sm:text-base">
+              In my charcoal and graphite drawings under <span class="font-serif italic text-lg text-ink dark:text-darkText">YAB Arts</span>, I focus on human expression, light, shadow, and unspoken emotion. In my poetry, I examine memory, identity, and survival with honesty and restraint. Alongside drawing and writing, I have a strong interest in <strong class="font-medium text-ink dark:text-darkText">International Relations</strong>—understanding how nations, cultures, diplomacy, and human experiences intersect in a changing world.
+            </p>
+            <p class="text-muted dark:text-darkMuted leading-relaxed text-sm sm:text-base">
+              As I apply for <strong class="font-medium text-ink dark:text-darkText">Grade 11</strong> on the <strong class="font-medium text-ink dark:text-darkText">Social Sciences</strong> track, I hope to bring my lived perspective, creative discipline, and commitment to global and social inquiry into a rigorous school community, while continuing to develop my self-taught web development skills.
+            </p>
+          </div>
+
+          <!-- Right Column: Structured Admissions Summary Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-borderLight dark:border-white/15 bg-stoneLight/60 dark:bg-darkCard p-6 sm:p-8 space-y-6">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.22em] text-accent font-semibold">Applicant Overview</span>
+                <h3 class="font-serif text-2xl font-semibold mt-1">Academic &amp; Creative Profile</h3>
+              </div>
+
+              <dl class="space-y-4 text-sm border-t border-borderLight dark:border-white/10 pt-5">
+                <div class="flex flex-col">
+                  <dt class="text-xs uppercase tracking-wider text-muted dark:text-darkMuted">Full Name</dt>
+                  <dd class="font-medium mt-0.5">Absalat Gebeyaw</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt class="text-xs uppercase tracking-wider text-muted dark:text-darkMuted">Background &amp; Location</dt>
+                  <dd class="font-medium mt-0.5">Raised in Bahir Dar · Frequent school changes due to family issues · Addis Ababa, Ethiopia</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt class="text-xs uppercase tracking-wider text-muted dark:text-darkMuted">Academic Track</dt>
+                  <dd class="font-medium mt-0.5">Applying for Grade 11 · Social Sciences Track</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt class="text-xs uppercase tracking-wider text-muted dark:text-darkMuted">Academic &amp; Global Interest</dt>
+                  <dd class="font-medium mt-0.5">International Relations, Human Society &amp; Cross-Cultural Perspective</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt class="text-xs uppercase tracking-wider text-muted dark:text-darkMuted">Visual Arts &amp; Writing</dt>
+                  <dd class="font-medium mt-0.5">Charcoal &amp; Graphite Drawing (YAB Arts) &amp; Original Poetry</dd>
+                </div>
+                <div class="flex flex-col">
+                  <dt class="text-xs uppercase tracking-wider text-muted dark:text-darkMuted">Technical &amp; Digital Skills</dt>
+                  <dd class="font-medium mt-0.5">Self-Taught Web Development (HTML, CSS, JavaScript, Python/Flask)</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ADMISSIONS CONTACT SECTION -->
+    <section id="admissions-contact" class="py-16 sm:py-24">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="rounded-2xl border border-borderLight dark:border-white/15 bg-stoneLight/50 dark:bg-darkCard p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-xl">
+            <p class="text-xs uppercase tracking-[0.22em] text-accent font-semibold">Admissions &amp; Correspondence</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-medium">Thank you for reviewing my portfolio.</h2>
+            <p class="text-sm text-muted dark:text-darkMuted leading-relaxed">
+              Original charcoal drawings and full manuscripts are available upon request for admissions review or interview discussion.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button id="copy-portfolio-link-btn" type="button"
+              class="px-5 py-3 rounded-full bg-ink text-ivory dark:bg-darkText dark:text-darkBg text-xs sm:text-sm font-medium hover:bg-accent dark:hover:bg-accent dark:hover:text-ivory transition-colors">
+              Copy Portfolio Summary
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-borderLight dark:border-white/10 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-muted dark:text-darkMuted">
+      <span class="font-serif text-base font-semibold text-ink dark:text-darkText">Absalat Gebeyaw — YAB Arts</span>
+      <span>High School Admissions Portfolio · Addis Ababa, Ethiopia · &copy; <span id="footer-year"></span></span>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: UNCROPPED ARTWORK LIGHTBOX VIEWER                -->
+  <!-- ========================================================= -->
+  <div id="art-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 sm:p-6">
+    <div class="relative w-full max-w-5xl rounded-2xl bg-ivory dark:bg-darkCard border border-borderLight dark:border-white/15 overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-12 max-h-[92vh]">
+      <!-- Close Button -->
+      <button id="close-lightbox-btn" type="button" aria-label="Close Lightbox"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-ivory/90 dark:bg-darkBg/90 border border-borderLight dark:border-white/15 flex items-center justify-center hover:border-accent hover:text-accent transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Untouched Full-Ratio Artwork Container -->
+      <div class="md:col-span-8 bg-[#F2EFE9] dark:bg-[#161514] flex items-center justify-center p-4 sm:p-8 relative min-h-[320px]">
+        <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[78vh] w-auto h-auto object-contain rounded shadow-sm" />
+
+        <button id="prev-art-btn" type="button" aria-label="Previous Drawing"
+          class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-ivory/90 dark:bg-darkBg/90 border border-borderLight dark:border-white/15 flex items-center justify-center hover:border-accent hover:text-accent transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button id="next-art-btn" type="button" aria-label="Next Drawing"
+          class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-ivory/90 dark:bg-darkBg/90 border border-borderLight dark:border-white/15 flex items-center justify-center hover:border-accent hover:text-accent transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Artwork Details -->
+      <div class="md:col-span-4 p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+        <div class="space-y-4">
+          <span id="lightbox-index-label" class="text-[11px] uppercase tracking-[0.2em] text-accent font-semibold block"></span>
+          <h3 id="lightbox-title" class="font-serif text-3xl font-semibold leading-tight"></h3>
+          <p id="lightbox-medium" class="text-xs uppercase tracking-wider text-muted dark:text-darkMuted border-b border-borderLight dark:border-white/10 pb-3"></p>
+          <div>
+            <h4 class="text-xs uppercase tracking-wider text-muted dark:text-darkMuted mb-1.5">Artist Note</h4>
+            <p id="lightbox-notes" class="text-sm leading-relaxed text-ink/90 dark:text-darkText/90"></p>
+          </div>
+        </div>
+
+        <div class="pt-6 mt-6 border-t border-borderLight dark:border-white/10 text-xs text-muted dark:text-darkMuted flex items-center justify-between">
+          <span class="font-serif italic text-base text-ink dark:text-darkText">Absalat Gebeyaw · YAB Arts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: DISTRACTION-FREE POETRY READER MODAL             -->
+  <!-- ========================================================= -->
+  <div id="poem-reader-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-ivory dark:bg-darkCard border border-borderLight dark:border-white/15 shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+      <!-- Reader Top Controls -->
+      <div class="px-6 py-3.5 border-b border-borderLight dark:border-white/10 flex items-center justify-between bg-stoneLight/60 dark:bg-darkBg/60">
+        <div class="flex items-center gap-2">
+          <span id="reader-poem-counter" class="text-xs uppercase tracking-[0.18em] text-accent font-semibold"></span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="prev-poem-btn" type="button" class="px-3 py-1.5 rounded-full border border-borderLight dark:border-white/15 text-xs font-medium hover:border-accent hover:text-accent transition-colors">
+            &larr; Prev
+          </button>
+          <button id="next-poem-btn" type="button" class="px-3 py-1.5 rounded-full border border-borderLight dark:border-white/15 text-xs font-medium hover:border-accent hover:text-accent transition-colors">
+            Next &rarr;
+          </button>
+          <button id="close-poem-reader-btn" type="button" aria-label="Close Poem Reader"
+            class="ml-1 p-1.5 rounded-full border border-borderLight dark:border-white/15 hover:border-accent hover:text-accent transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Poem Content -->
+      <article class="p-7 sm:p-12 overflow-y-auto">
+        <div class="max-w-lg mx-auto">
+          <p id="reader-poem-label" class="text-[11px] uppercase tracking-[0.22em] text-muted dark:text-darkMuted mb-2"></p>
+          <h2 id="reader-poem-title" class="font-serif text-3xl sm:text-4xl font-semibold leading-tight pb-4 border-b border-borderLight dark:border-white/10"></h2>
+          <div id="reader-poem-stanzas" class="mt-7 space-y-6 font-serif text-xl sm:text-[1.35rem] leading-relaxed text-ink dark:text-darkText"></div>
+          <p class="mt-9 font-serif italic text-lg text-muted dark:text-darkMuted">— Absalat Gebeyaw</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT: AUTHENTIC WORKS DATA & INTERACTIONS           -->
+  <!-- ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. ABSALAT'S 10 ORIGINAL UNTOUCHED DRAWINGS (YAB ARTS)
+      --------------------------------------------------------- */
+      const ORIGINAL_ARTWORKS = [
+        {
+          id: 'art-1',
+          number: 'Plate 01',
+          title: 'Silenced & Bound',
+          category: 'Charcoal Portraits',
+          medium: 'Charcoal & Graphite on Textured Paper',
+          notes: 'Expressive portrait exploring silence, tension, and human resilience through layered charcoal shading and fine skin textures. Signed YAB Arts.',
+          imageUrl: 'drawing two.jpg',
+        },
+        {
+          id: 'art-2',
+          number: 'Plate 02',
+          title: 'Gaze Study (Eyes & Bridge)',
+          category: 'Pencil & Surreal Studies',
+          medium: 'Graphite & Charcoal Pencil on Paper',
+          notes: 'Focused anatomical study examining eye catchlights, brow curvature, and tonal transitions across the nasal bridge. Signed YAB Arts.',
+          imageUrl: 'drawing three.jpg',
+        },
+        {
+          id: 'art-3',
+          number: 'Plate 03',
+          title: 'Through the Reeds',
+          category: 'Charcoal Portraits',
+          medium: 'Charcoal & Kneaded Eraser Highlights',
+          notes: 'Atmospheric portrait emerging through vertical strokes of dense charcoal shadow and lifted highlights. Signed YAB Arts.',
+          imageUrl: 'drawing 4.jpg',
+        },
+        {
+          id: 'art-4',
+          number: 'Plate 04',
+          title: 'Reflections Through Water',
+          category: 'Charcoal Portraits',
+          medium: 'Charcoal & Graphite Realism on Toned Sheet',
+          notes: 'Chiaroscuro portrait capturing glistening water streams and subtle specular highlights across facial contours. Signed YAB Arts.',
+          imageUrl: 'drawing 5.jpg',
+        },
+        {
+          id: 'art-5',
+          number: 'Plate 05',
+          title: 'Raw Expression (The Cry)',
+          category: 'Pencil & Surreal Studies',
+          medium: 'Compressed Charcoal & Graphite Study',
+          notes: 'High-contrast emotional study focusing on open-mouth anatomy, deep shadow pockets, and visceral expression.',
+          imageUrl: 'drawing 6.jpg',
+        },
+        {
+          id: 'art-6',
+          number: 'Plate 06',
+          title: 'Silenced Silhouette (Monolith)',
+          category: 'Pencil & Surreal Studies',
+          medium: 'Charcoal & Negative-Space Erasure',
+          notes: 'Conceptual surrealist portrait contained within an architectural silhouette with crossed negative-space bands. Signed YAB Arts.',
+          imageUrl: 'drawing 7.jpg',
+        },
+        {
+          id: 'art-7',
+          number: 'Plate 07',
+          title: 'Fragments in Motion',
+          category: 'Pencil & Surreal Studies',
+          medium: 'Charcoal & Graphite Surrealist Form',
+          notes: 'Abstracted figurative composition blending realistic facial features into a walking, sculptural silhouette. Signed YAB Arts.',
+          imageUrl: 'drawing 8.jpg',
+        },
+        {
+          id: 'art-8',
+          number: 'Plate 08',
+          title: 'Rain on Glass',
+          category: 'Charcoal Portraits',
+          medium: 'Charcoal & Highlight Realism',
+          notes: 'Close-up side-profile study rendered in rich chiaroscuro, capturing individual raindrops and refracted light against dark shadow. Signed YAB Arts.',
+          imageUrl: 'drawing 9.jpg',
+        },
+        {
+          id: 'art-9',
+          number: 'Plate 09',
+          title: 'Lantern in the Dusk',
+          category: 'Charcoal Portraits',
+          medium: 'Warm Charcoal & Tonal Shading Study',
+          notes: 'Narrative portrait of a child holding a glowing lantern, exploring warm core luminescence surrounded by soft charcoal strokes.',
+          imageUrl: 'drawing 10.jpg',
+        },
+        {
+          id: 'art-10',
+          number: 'Plate 10',
+          title: 'Behind the Visor (Clasped Hands)',
+          category: 'Pencil & Surreal Studies',
+          medium: 'Graphite & Charcoal on Sketch Sheet',
+          notes: 'Layered narrative study pairing foreshortened clasped hands in the foreground with a quiet gaze behind bars. Signed YAB Arts.',
+          imageUrl: 'drawing 11.jpg',
+        },
+      ];
+
+      /* ---------------------------------------------------------
+         2. ABSALAT GEBEYAW'S 9 ORIGINAL POEMS (VERBATIM)
+      --------------------------------------------------------- */
+      const ORIGINAL_POEMS = [
+        {
+          id: 'poem-1',
+          label: 'Poem I',
+          title: 'The Art of Almost Living',
+          stanzas: [
+            "I have mastered the art of staying,\nof waking up with nothing left to give,\nof calling it another day\nwhen all I did was learn to exist.",
+            "The sun rises, and so do I,\nbut somewhere, we stopped meaning the same thing.\nIt brings the world another morning;\nI carry yesterday beneath my skin.",
+            "And God, how strange it is\nto be alive in every way\nexcept the ones that make life worth living.",
+            "I am not looking for an ending.\nI am only tired of calling this living\nwhen every breath feels like survival.",
+          ],
+        },
+        {
+          id: 'poem-2',
+          label: 'Poem II',
+          title: 'A life on repeat',
+          stanzas: [
+            "Somewhere between I'm fine\nand I can't remember the last time I was,\nlife became a room\nI learned to survive in\nbut never learned to call home.",
+            "I wake. I breathe. I carry on.\nA thousand little deaths of wonder,\nand still, the world calls me alive.",
+            "Funny, how a heart can keep its rhythm\nwhile forgetting what it beats for.",
+            "I do not want the world to end\nI want to feel it again.\nTo be more than a body\nthat has mastered the art\nof making it to tomorrow.",
+          ],
+        },
+        {
+          id: 'poem-3',
+          label: 'Poem III',
+          title: 'The Things I Believe About Myself',
+          stanzas: [
+            "I don't blame you for hating me,\nI haven't been kind to myself either.\nI've spent so long becoming my own enemy\nthat your hatred feels almost familiar.",
+            "You see the worst in me,\nand I wonder if you're right.\nI've memorized every flaw I carry\nand rehearsed them every night.",
+            "Maybe that's the saddest part of all\nI don't need you to tear me apart.\nI've learned to do it quietly,\nwith your voice living in my heart.",
+            "So go ahead, believe what you believe.\nI won't ask you to understand.\nI'm still trying to make peace\nwith the person I am.",
+            "But somewhere beneath all this bitterness,\nbeneath the shame I never show,\nthere's a version of me I'm afraid to meet\nsomeone I might have learned to love\nif I'd only let her grow.",
+          ],
+        },
+        {
+          id: 'poem-4',
+          label: 'Poem IV',
+          title: 'The Evidence of Nothing',
+          stanzas: [
+            "I found the truth buried beneath\neverything I knew.",
+            "The words were there, but they\nbelonged to no one.",
+            "The warmth was real the reason\nbehind it wasn't.",
+            "And all those moments I had kept\nlike photographs\nwere merely shadows cast by something\nthat never stood there.",
+            "Funny, how a ghost can leave fingerprints\non every room it has never entered.",
+            "I searched for the beginning,\nbut even the first page had been rewritten.",
+            "And the worst part? I still couldn't tell you\nwhich memories were mine.",
+          ],
+        },
+        {
+          id: 'poem-5',
+          label: 'Poem V · Untitled',
+          title: 'If You Asked Me What I Want',
+          stanzas: [
+            "If you asked me what I want,\nI could give you a hundred answers.\nI could tell you\nabout all the things I never say,\nall the words I swallow,\nall the places I wish I could go.",
+            "But if you asked me honestly,\nwhen the world is quiet\nand I don't have to pretend I'm fine\nI'd tell you the truth.",
+            "I don't want an explanation.\nI don't want promises.\nI don't want you to fix\neverything that hurts.",
+            "I just want a hug.\nOne that lasts long enough\nfor everything to go quiet,\nfor a moment\nlong enough\nto feel like\nI don't have to be okay\nwhen I'm in your arms.",
+          ],
+        },
+        {
+          id: 'poem-6',
+          label: 'Poem VI · Untitled',
+          title: 'We Spent Our Lives Running Toward Someday',
+          stanzas: [
+            "We spent our lives\nrunning toward someday,\ncalling it the future,\ncalling it success.",
+            "We kept becoming\nsomeone we hadn't met yet,\nforgetting to live\nwhile waiting to arrive.",
+            "And perhaps one day\nwe will finally reach\nwhatever it was\nwe spent our whole lives running toward\nonly to look back\nand realize\nthe life we were so desperate to arrive at\nwas the one\nwe kept leaving behind.",
+          ],
+        },
+        {
+          id: 'poem-7',
+          label: 'Poem VII · Untitled',
+          title: 'In the Mirror',
+          stanzas: [
+            "I lost people\nI swore I'd never lose.\nI lost places\nI thought I'd always belong to.\nI lost pieces of my life\nwithout even noticing them leave.",
+            "For so long,\nI thought grief was about\nwho was gone.",
+            "Until one day\nI looked in the mirror\nand understood\nout of everyone I lost,\nI miss myself the most.",
+          ],
+        },
+        {
+          id: 'poem-8',
+          label: 'Poem VIII · Untitled',
+          title: 'There Are Things I Never Got to Lose',
+          stanzas: [
+            "There are things I never got to lose,\nbecause they were never mine to choose.\nYet somehow they linger, night after night,\nin every silence, every fading light.\nAnd if hope is what keeps me like this\nI wish the word wish doesn't exist.",
+          ],
+        },
+        {
+          id: 'poem-9',
+          label: 'Poem IX · Untitled',
+          title: 'I Knew You Before I Knew Your Face',
+          stanzas: [
+            "I knew you before I knew your face,\nbuilt you from dreams, from hope, from time.",
+            "I wished the world would let me meet you\njust once, just long enough to know\nyou were real.",
+            "But some people live only in the heart,\nnever in the arms, never in the eyes.",
+            "And the cruelest part of missing you\nis knowing I never got to see you.",
+          ],
+        },
+      ];
+
+      /* ---------------------------------------------------------
+         3. RENDER GALLERY (100% UNALTERED IMAGES)
+      --------------------------------------------------------- */
+      let activeArtFilter = 'all';
+      let filteredArtworks = [...ORIGINAL_ARTWORKS];
+      let currentLightboxIndex = 0;
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderArtworks() {
+        const grid = document.getElementById('art-gallery-grid');
+        filteredArtworks =
+          activeArtFilter === 'all'
+            ? ORIGINAL_ARTWORKS
+            : ORIGINAL_ARTWORKS.filter((item) => item.category === activeArtFilter);
+
+        grid.innerHTML = filteredArtworks
+          .map(
+            (art, idx) => `
+            <article data-art-index="${idx}"
+              class="art-card group cursor-pointer rounded-2xl border border-borderLight dark:border-white/15 bg-stoneLight/40 dark:bg-darkCard overflow-hidden hover:border-accent transition-all duration-300 flex flex-col">
+              <div class="w-full bg-[#F3F0EA] dark:bg-[#161514] border-b border-borderLight dark:border-white/10 p-4 flex items-center justify-center">
+                <img src="${escapeHtml(art.imageUrl)}" alt="${escapeHtml(art.title)}" loading="lazy"
+                  class="w-full h-auto max-h-[540px] object-contain block mx-auto" />
+              </div>
+              <div class="p-5 space-y-2.5">
+                <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-muted dark:text-darkMuted">
+                  <span class="text-accent font-semibold">${escapeHtml(art.number)}</span>
+                  <span>${escapeHtml(art.category)}</span>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold group-hover:text-accent transition-colors">${escapeHtml(art.title)}</h3>
+                <p class="text-xs text-muted dark:text-darkMuted">${escapeHtml(art.medium)}</p>
+                <p class="text-sm text-muted dark:text-darkMuted leading-relaxed pt-1">${escapeHtml(art.notes)}</p>
+              </div>
+            </article>
+          `
+          )
+          .join('');
+
+        document.querySelectorAll('.art-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            openLightbox(Number(card.getAttribute('data-art-index')));
+          });
+        });
+      }
+
+      /* ---------------------------------------------------------
+         4. RENDER POETRY ANTHOLOGY (VERBATIM STANZAS)
+      --------------------------------------------------------- */
+      let currentPoemIndex = 0;
+
+      function renderPoems(query = '') {
+        const grid = document.getElementById('poems-grid');
+        const q = query.trim().toLowerCase();
+        const matches = q
+          ? ORIGINAL_POEMS.filter(
+              (p) =>
+                p.title.toLowerCase().includes(q) ||
+                p.stanzas.some((s) => s.toLowerCase().includes(q))
+            )
+          : ORIGINAL_POEMS;
+
+        if (matches.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full text-center py-14 rounded-2xl border border-dashed border-borderLight dark:border-white/15">
+              <p class="font-serif text-2xl">No poems matched "${escapeHtml(query)}".</p>
+            </div>`;
+          return;
+        }
+
+        grid.innerHTML = matches
+          .map((poem) => {
+            const globalIndex = ORIGINAL_POEMS.findIndex((item) => item.id === poem.id);
+            const stanzasHtml = poem.stanzas
+              .map(
+                (stanza) =>
+                  `<p class="whitespace-pre-line font-serif text-lg sm:text-[1.2rem] leading-relaxed text-ink/95 dark:text-darkText/95">${escapeHtml(stanza)}</p>`
+              )
+              .join('');
+
+            return `
+              <article class="rounded-2xl border border-borderLight dark:border-white/15 bg-ivory dark:bg-darkBg p-7 sm:p-9 flex flex-col justify-between hover:border-accent/70 transition-colors">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[11px] uppercase tracking-[0.22em] text-accent font-semibold">${escapeHtml(poem.label)}</span>
+                    <button type="button" data-poem-index="${globalIndex}"
+                      class="open-poem-btn text-xs font-medium text-muted dark:text-darkMuted hover:text-accent transition-colors">
+                      Expand Reader &nearr;
+                    </button>
+                  </div>
+                  <h3 class="font-serif text-2xl sm:text-3xl font-semibold pb-4 border-b border-borderLight dark:border-white/10">
+                    ${escapeHtml(poem.title)}
+                  </h3>
+                  <div class="mt-5 space-y-5">
+                    ${stanzasHtml}
+                  </div>
+                </div>
+                <div class="mt-7 pt-4 border-t border-borderLight dark:border-white/10 flex items-center justify-between">
+                  <span class="font-serif italic text-base text-muted dark:text-darkMuted">— Absalat Gebeyaw</span>
+                  <button type="button" data-poem-index="${globalIndex}"
+                    class="open-poem-btn text-xs uppercase tracking-wider font-medium text-accent hover:underline">
+                    Read Fullscreen
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        document.querySelectorAll('.open-poem-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openPoemReader(Number(btn.getAttribute('data-poem-index')));
+          });
+        });
+      }
+
+      /* ---------------------------------------------------------
+         5. LIGHTBOX & POEM READER MODAL LOGIC
+      --------------------------------------------------------- */
+      const lightbox = document.getElementById('art-lightbox');
+
+      function openLightbox(index) {
+        if (!filteredArtworks.length) return;
+        currentLightboxIndex = (index + filteredArtworks.length) % filteredArtworks.length;
+        const art = filteredArtworks[currentLightboxIndex];
+
+        const imgEl = document.getElementById('lightbox-img');
+        imgEl.src = art.imageUrl;
+        imgEl.alt = art.title;
+
+        document.getElementById('lightbox-index-label').textContent = `${art.number} · ${art.category}`;
+        document.getElementById('lightbox-title').textContent = art.title;
+        document.getElementById('lightbox-medium').textContent = art.medium;
+        document.getElementById('lightbox-notes').textContent = art.notes;
+
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }
+
+      document.getElementById('close-lightbox-btn').addEventListener('click', closeLightbox);
+      document.getElementById('prev-art-btn').addEventListener('click', () => openLightbox(currentLightboxIndex - 1));
+      document.getElementById('next-art-btn').addEventListener('click', () => openLightbox(currentLightboxIndex + 1));
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // Poem Reader Modal
+      const poemReaderModal = document.getElementById('poem-reader-modal');
+
+      function openPoemReader(index) {
+        currentPoemIndex = (index + ORIGINAL_POEMS.length) % ORIGINAL_POEMS.length;
+        const poem = ORIGINAL_POEMS[currentPoemIndex];
+
+        document.getElementById('reader-poem-counter').textContent = `${currentPoemIndex + 1} of ${ORIGINAL_POEMS.length}`;
+        document.getElementById('reader-poem-label').textContent = poem.label;
+        document.getElementById('reader-poem-title').textContent = poem.title;
+        document.getElementById('reader-poem-stanzas').innerHTML = poem.stanzas
+          .map((stanza) => `<p class="whitespace-pre-line">${escapeHtml(stanza)}</p>`)
+          .join('');
+
+        poemReaderModal.classList.remove('hidden');
+        poemReaderModal.classList.add('flex');
+      }
+
+      function closePoemReader() {
+        poemReaderModal.classList.add('hidden');
+        poemReaderModal.classList.remove('flex');
+      }
+
+      document.getElementById('close-poem-reader-btn').addEventListener('click', closePoemReader);
+      document.getElementById('prev-poem-btn').addEventListener('click', () => openPoemReader(currentPoemIndex - 1));
+      document.getElementById('next-poem-btn').addEventListener('click', () => openPoemReader(currentPoemIndex + 1));
+      poemReaderModal.addEventListener('click', (e) => {
+        if (e.target === poemReaderModal) closePoemReader();
+      });
+
+      /* ---------------------------------------------------------
+         6. FILTERS, SEARCH, THEME, PRINT & KEYBOARD NAVIGATION
+      --------------------------------------------------------- */
+      document.querySelectorAll('.art-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.art-filter-btn').forEach((b) => {
+            b.classList.remove('active', 'bg-ink', 'text-ivory', 'dark:bg-darkText', 'dark:text-darkBg');
+            b.classList.add('border', 'border-borderLight', 'dark:border-white/15', 'text-muted', 'dark:text-darkMuted');
+          });
+          btn.classList.add('active', 'bg-ink', 'text-ivory', 'dark:bg-darkText', 'dark:text-darkBg');
+          btn.classList.remove('border', 'border-borderLight', 'dark:border-white/15', 'text-muted', 'dark:text-darkMuted');
+          activeArtFilter = btn.getAttribute('data-filter');
+          renderArtworks();
+        });
+      });
+
+      document.getElementById('poem-search-input').addEventListener('input', (e) => {
+        renderPoems(e.target.value);
+      });
+
+      // Print / Save PDF
+      document.getElementById('print-portfolio-btn').addEventListener('click', () => {
+        window.print();
+      });
+
+      // Copy Portfolio Summary
+      document.getElementById('copy-portfolio-link-btn').addEventListener('click', () => {
+        const summary =
+          'Absalat Gebeyaw — YAB Arts | Student & Artist Admissions Portfolio (10 Original Charcoal & Graphite Drawings, 9 Original Poems — Addis Ababa, Ethiopia)';
+        const ta = document.createElement('textarea');
+        ta.value = summary;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Portfolio summary copied to clipboard.');
+        } catch (err) {
+          showToast('Unable to copy summary.');
+        }
+        document.body.removeChild(ta);
+      });
+
+      // Theme Toggle
+      const STORAGE_THEME_KEY = 'absalat_admissions_theme_v1';
+      function applyTheme(isDark) {
+        const html = document.documentElement;
+        const iconEl = document.getElementById('theme-icon');
+        const labelEl = document.getElementById('theme-label');
+
+        if (isDark) {
+          html.classList.add('dark');
+          labelEl.textContent = 'Light Mode';
+          iconEl.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`;
+        } else {
+          html.classList.remove('dark');
+          labelEl.textContent = 'Dark Mode';
+          iconEl.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`;
+        }
+      }
+
+      applyTheme(localStorage.getItem(STORAGE_THEME_KEY) === 'dark');
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const nextDark = !document.documentElement.classList.contains('dark');
+        localStorage.setItem(STORAGE_THEME_KEY, nextDark ? 'dark' : 'light');
+        applyTheme(nextDark);
+      });
+
+      // Mobile menu
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // Keyboard shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closePoemReader();
+        } else if (!lightbox.classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') openLightbox(currentLightboxIndex - 1);
+          if (e.key === 'ArrowRight') openLightbox(currentLightboxIndex + 1);
+        } else if (!poemReaderModal.classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') openPoemReader(currentPoemIndex - 1);
+          if (e.key === 'ArrowRight') openPoemReader(currentPoemIndex + 1);
+        }
+      });
+
+      // Toast helper
+      function showToast(msg) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className =
+          'px-4 py-2.5 rounded-full bg-ink text-ivory dark:bg-darkText dark:text-darkBg text-xs font-medium shadow-lg transition-all duration-300';
+        toast.textContent = msg;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 300);
+        }, 2600);
+      }
+
+      // Scroll reveal
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      // Init
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+      renderArtworks();
+      renderPoems();
+    })();
+  </script>
+</body>
+</html>
